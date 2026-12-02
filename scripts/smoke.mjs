@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 const exe =
   process.env.BROWSER ||
   ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'][0];
-const browser = await chromium.launch({ executablePath: exe, args: ['--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ executablePath: exe, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, acceptDownloads: true });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
@@ -15,7 +15,9 @@ const ok = (cond, msg) => {
   if (!cond) process.exitCode = 1;
 };
 
-await page.goto('http://localhost:4173/');
+const URL_ = process.env.URL || 'http://localhost:4173/';
+console.log('Testing', URL_);
+await page.goto(URL_);
 await page.click('#a-sample');
 await page.waitForSelector('#toc li');
 ok((await page.locator('#toc li').count()) === 3, 'sample disc has 3 tracks');
@@ -59,6 +61,13 @@ await page.reload();
 await page.waitForSelector('#toc li');
 ok((await page.locator('#toc li').count()) === 2, 'disc is restored after page reload');
 ok((await page.textContent('#lcd-title')) === 'Sample Mix', 'restored disc is inserted');
+
+await page.click('#a-rec');
+await page.waitForTimeout(2500);
+await page.click('#a-rec');
+await page.waitForFunction(() => document.querySelectorAll('#toc li').length === 3, null, { timeout: 8000 }).catch(() => {});
+ok((await page.locator('#toc li').count()) === 3, 'voice recording adds a track');
+ok((await page.locator('#toc li').nth(2).locator('.kind').textContent()) === 'VOX', 'recorded track is marked VOX');
 
 ok(errors.length === 0, `no console errors ${errors.join(' | ')}`);
 writeFileSync('scripts/.last-run', new Date().toISOString());

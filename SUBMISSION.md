@@ -1,7 +1,7 @@
 # Submission notes (draft)
 
 Fill in the two URLs before submitting.
-- Live demo: <VERCEL URL>
+- Live demo: https://pocket-disc-self.vercel.app/
 - Repository: https://github.com/Lumendust/pocket-disc
 
 ## Category
@@ -59,8 +59,8 @@ Record at 1080p, browser only. Use the sample disc, your own voice, and no comme
 
 ## Checklist before submitting
 - [ ] Repo is public, MIT license visible, `.kiro/` present and not in `.gitignore`
-- [ ] Live URL opens and the sample disc plays on a clean browser profile
-- [ ] Microphone recording works on the live URL (needs HTTPS)
+- [x] Live URL opens and the sample disc plays on a clean browser profile
+- [x] Microphone recording works on the live URL (needs HTTPS; tested with a fake microphone, please also try your real one)
 - [ ] Video under 3:00, uploaded to YouTube or Vimeo, public
 - [ ] No commercial music or Sony logos in the video
 - [ ] Category set to Resurrection

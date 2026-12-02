@@ -6,6 +6,10 @@ Category: Kiroween, Resurrection. It revives the idea behind MiniDisc: a disc wi
 
 ## Try it
 
+Live demo: https://pocket-disc-self.vercel.app/
+
+Run it locally:
+
 ```
 npm install
 npm run dev
