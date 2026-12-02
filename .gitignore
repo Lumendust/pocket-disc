@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+.DS_Store
+scripts/*.png
+scripts/*.pdisc
+scripts/.last-run
+# NOTE: .kiro/ must stay tracked (hackathon requirement)

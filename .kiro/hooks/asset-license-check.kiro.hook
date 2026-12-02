@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Asset license check",
+  "description": "Every bundled audio or image asset must be listed in ASSETS.md with a license",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["public/**/*", "src/assets/**/*"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new asset was added. Check ASSETS.md has an entry for it with its source and license (own work, CC0, or public domain). If it does not, ask the user for the source and add the entry. Commercial or unlicensed music and Sony or MiniDisc logos must not be added."
+  }
+}
