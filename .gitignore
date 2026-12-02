@@ -5,4 +5,5 @@ dist
 scripts/*.png
 scripts/*.pdisc
 scripts/.last-run
+demo-video
 # NOTE: .kiro/ must stay tracked (hackathon requirement)
