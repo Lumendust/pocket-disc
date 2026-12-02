@@ -24,6 +24,7 @@ import { Player } from './player';
 import { buildSampleTracks, decodeBlob } from './audio';
 import { discSvg } from './label';
 import { packDisc, unpackDisc } from './pdisc';
+import { loadCurrent, saveCurrent } from './store';
 
 // ---------- state ----------
 let disc: Disc | null = null;
@@ -145,6 +146,19 @@ function say(msg: string, kind: 'info' | 'error' = 'info') {
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const curIndex = () => (disc && curId ? disc.tracks.findIndex((t) => t.id === curId) : -1);
 
+let saveTimer = 0;
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = window.setTimeout(async () => {
+    if (!disc) return;
+    try {
+      await saveCurrent(await packDisc(disc, sources));
+    } catch {
+      say('Could not autosave in this browser. Save the disc file to keep it.', 'error');
+    }
+  }, 800);
+}
+
 // ---------- disc lifecycle ----------
 async function insertDisc(next: Disc, nextSources: Map<string, Blob>) {
   if (busy) return;
@@ -162,6 +176,7 @@ async function insertDisc(next: Disc, nextSources: Map<string, Blob>) {
   editing = null;
   discEl.innerHTML = discSvg(disc);
   renderAll();
+  scheduleSave();
   await wait(30);
   discEl.classList.remove('out');
   busy = false;
@@ -208,6 +223,7 @@ function commit(next: Disc, keepCurrent = false) {
     if (!t) curId = null;
   }
   renderAll();
+  scheduleSave();
 }
 
 function guard<T>(fn: () => T): T | undefined {
@@ -341,6 +357,7 @@ dPattern.addEventListener('change', () => {
 });
 function refreshDiscArt() {
   if (disc) discEl.innerHTML = discSvg(disc);
+  scheduleSave();
 }
 
 // ---------- recording ----------
@@ -616,3 +633,20 @@ function frame() {
 renderAll();
 requestAnimationFrame(frame);
 say('Start with the sample disc, or make a blank one.');
+
+void (async () => {
+  try {
+    const saved = await loadCurrent();
+    if (!saved || disc) return;
+    const out = await unpackDisc(saved);
+    disc = out.disc;
+    sources = out.sources;
+    inserted = true;
+    discEl.innerHTML = discSvg(disc);
+    renderAll();
+    discEl.classList.remove('out');
+    say(`Restored “${disc.title}” from this browser.`);
+  } catch {
+    /* nothing saved, or the saved disc is unreadable: start fresh */
+  }
+})();

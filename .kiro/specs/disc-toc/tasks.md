@@ -7,6 +7,7 @@
 - [x] 5. Player UI: insert/eject animation, LCD, transport, TOC editor, capacity bar
 - [x] 6. Import audio files, record voice (stops when the disc is full), built-in sample disc made by code
 - [ ] 7. Recording modes (SP / LP2 / LP4) that re-encode in the browser so capacity changes with quality
-- [ ] 8. Persist the inserted disc in IndexedDB; installable offline (PWA)
+- [x] 8a. Autosave the inserted disc in IndexedDB and restore it on reload
+- [ ] 8b. Installable offline (PWA)
 - [ ] 9. Printable sleeve (J-card) export as PNG
 - [ ] 10. Drag-and-drop reordering

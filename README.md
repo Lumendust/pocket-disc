@@ -20,6 +20,7 @@ Open the printed local address (Chrome or Edge recommended). Press "Load sample 
 - Edit the table of contents: move, rename, erase, divide at the playhead, combine. Audio data is never touched.
 - Design the disc: name, colour, pattern. Download the label as SVG.
 - Insert and eject with an animated player. LCD shows track, position and remaining time.
+- The inserted disc is autosaved in this browser and restored on reload.
 - Save the disc as a `.pdisc` file. Anyone can insert it into Pocket Disc.
 
 ## Develop

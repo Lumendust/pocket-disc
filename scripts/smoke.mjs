@@ -27,6 +27,7 @@ ok((await page.textContent('#lcd-state')) === 'PLAY', 'LCD shows PLAY');
 const t = await page.textContent('#lcd-time');
 ok(!t.startsWith('00:00 /'), `position advances (${t})`);
 await page.click('#k-play');
+await page.waitForTimeout(150);
 ok((await page.textContent('#lcd-state')) === 'PAUSE', 'LCD shows PAUSE');
 
 await page.locator('#toc li').first().locator('button[title="Divide at the playhead"]').click();
@@ -52,6 +53,12 @@ await page.locator('#toc li').first().locator('.title').click();
 await page.waitForTimeout(1000);
 ok((await page.textContent('#lcd-state')) === 'PLAY', 'reloaded disc plays');
 await page.screenshot({ path: 'scripts/shot-playing.png' });
+
+await page.waitForTimeout(1200);
+await page.reload();
+await page.waitForSelector('#toc li');
+ok((await page.locator('#toc li').count()) === 2, 'disc is restored after page reload');
+ok((await page.textContent('#lcd-title')) === 'Sample Mix', 'restored disc is inserted');
 
 ok(errors.length === 0, `no console errors ${errors.join(' | ')}`);
 writeFileSync('scripts/.last-run', new Date().toISOString());
