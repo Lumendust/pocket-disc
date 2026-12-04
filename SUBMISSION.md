@@ -26,7 +26,7 @@ MiniDisc was a small disc you recorded, edited and handed to a friend. It had li
 ### How we built it with Kiro
 - **Steering** (`.kiro/steering/`): product rules (real capacity, TOC-only edits, privacy, no Sony marks, only original or CC0 audio), tech conventions (pure disc model, validate files, escape user text), and design language. Kiro read these on every task.
 - **Specs** (`.kiro/specs/disc-toc/`): requirements, a design with correctness properties (divide then combine returns the original track, edits never mutate their input), and a task list. The unit tests follow those properties.
-- **Hooks** (`.kiro/hooks/`): run tests and typecheck when the model or file format changes; check that any new asset has a license entry in `ASSETS.md`.
+- **Hooks** (`.kiro/hooks/`): `test-on-save` runs `npm test` after a save to the disc model, file format or a test file; `asset-license-check` asks the agent to check that each new asset has a license entry in `ASSETS.md`.
 - Kiro also drove a browser smoke test (`scripts/smoke.mjs`) that plays audio, divides, combines, saves, ejects, re-inserts and reloads.
 
 ### Challenges
