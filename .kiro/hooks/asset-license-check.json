@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Asset license check",
+      "trigger": "PostFileCreate",
+      "description": "When a new asset file is added, confirm it has a licence entry in ASSETS.md",
+      "matcher": "(public|assets)[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A new asset file was added. Check that ASSETS.md has an entry for it with its source and licence (own work, CC0, or public domain). If it does not, ask the user for the source before adding an entry. Commercial or unlicensed music and Sony or MiniDisc logos must not be added."
+      }
+    }
+  ]
+}

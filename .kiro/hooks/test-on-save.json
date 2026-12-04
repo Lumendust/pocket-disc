@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test on save",
+      "trigger": "PostFileSave",
+      "description": "Run unit tests after saving the disc model, file format, or any test file",
+      "matcher": "(toc|pdisc)\\.ts$|\\.test\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm test",
+        "timeout": 180
+      }
+    }
+  ]
+}
