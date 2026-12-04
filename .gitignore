@@ -6,4 +6,5 @@ scripts/*.png
 scripts/*.pdisc
 scripts/.last-run
 demo-video
+hook-last-run.log
 # NOTE: .kiro/ must stay tracked (hackathon requirement)
